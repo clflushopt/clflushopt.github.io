@@ -7,8 +7,8 @@
 :root {
   color-scheme: light dark;
 
-  --font-sans: "Univers LT Pro", "Univers", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Berkeley Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --c-desk:    light-dark(#e9e9e9, #0c0c0c);
   --c-sheet:   light-dark(#ffffff, #171717);
@@ -24,17 +24,13 @@
   --c-mark:    light-dark(#ffd23f, #5c4a00);
   --c-focus:   light-dark(#0b3fd0, #7fa6ff);
 
-  // Syntax colors, darkened for text on white.
-  --code-comment: var(--c-muted);
-  --code-keyword: light-dark(#b0151c, #ff7a70);
-  --code-string:  light-dark(#11713a, #6fd49a);
-  --code-number:  light-dark(#a14d00, #f0a65a);
-  --code-type:    light-dark(#0b3fd0, #8fb0ff);
-  --code-fn:      var(--c-ink);
-
   --sheet-w: 54rem;
   --sheet-pad: 1.5rem;
   --prose-w: 40rem;
+  // Left/right gutter that centers the prose column in its container.
+  // Percentages resolve against the element using it, so use it only on
+  // direct children of .post-content / .post-header.
+  --prose-gutter: max(0px, (100% - var(--prose-w)) / 2);
 
   --text-2xs: 0.6875rem;
   --text-xs:  0.75rem;
@@ -43,9 +39,6 @@
   --text-lg:  1.25rem;
   --text-xl:  1.75rem;
 }
-
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"]  { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -170,7 +163,7 @@ code, a { overflow-wrap: break-word; }
 
 .nav {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
   list-style: none;
 }
@@ -205,17 +198,6 @@ code, a { overflow-wrap: break-word; }
   background: #00a96c;
 }
 
-// Theme toggle: a lamp that lights orange (usgraphics' orange) in dark
-// mode. light-dark() follows the active color-scheme, so this tracks both
-// the OS setting and the toggle's override without any script.
-.theme-toggle__lamp {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  border: 1px solid light-dark(var(--c-ink), #e25600);
-  background: light-dark(transparent, #e25600);
-}
-
 // ----------------------------------------------------------------------
 // Page titles and title block
 // ----------------------------------------------------------------------
@@ -229,6 +211,12 @@ code, a { overflow-wrap: break-word; }
   max-width: var(--prose-w);
 }
 
+// In posts the header lines up with the centered text column.
+// (Only post headers carry a title block; list pages keep a full-width header.)
+.post-header:has(> .titleblock) > .page-title,
+.post-header:has(> .titleblock) > .page-lede { margin-inline: auto; }
+.post-header > .titleblock { margin-left: var(--prose-gutter); }
+
 .page-lede {
   margin-top: 0.5rem;
   font-size: var(--text-md);
@@ -238,7 +226,8 @@ code, a { overflow-wrap: break-word; }
 
 // Title block, as in the corner of a drawing: labelled cells.
 .titleblock {
-  display: inline-grid;
+  display: grid;
+  width: fit-content;
   grid-auto-flow: column;
   margin-bottom: 1rem;
   border: 1px solid var(--c-frame);
@@ -264,8 +253,28 @@ code, a { overflow-wrap: break-word; }
   gap: 2rem;
 }
 
-.about { max-width: var(--prose-w); font-size: var(--text-md); line-height: 1.55; }
+// About and recent posts share one centered column.
+.home > .about,
+.home > section {
+  width: 100%;
+  max-width: var(--prose-w);
+  margin-inline: auto;
+}
+
+.about { font-size: var(--text-md); line-height: 1.55; }
 .about p + p { margin-top: 0.75rem; }
+
+// Justified like post bodies; ragged on phones, where lines are too short.
+.about p {
+  text-align: justify;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  text-wrap: pretty;
+}
+
+@media (max-width: 40rem) {
+  .about p { text-align: left; hyphens: manual; }
+}
 
 .more {
   display: inline-block;
@@ -357,7 +366,11 @@ code, a { overflow-wrap: break-word; }
 .post-toc ul ul { border-top: 1px solid var(--c-rule); }
 .post-toc a:hover { background: var(--c-panel); color: var(--c-ink); }
 
-.post-toc a.is-active {
+// Current section, with no script: the panel is a scroll-target group,
+// so the browser marks the link whose heading is in view :target-current.
+// Chrome/Edge 140+; elsewhere there is simply no highlight.
+.post-toc { scroll-target-group: auto; }
+.post-toc a:target-current {
   background: var(--c-ink);
   color: var(--c-sheet);
 }
@@ -380,6 +393,7 @@ code, a { overflow-wrap: break-word; }
 .post-content > .footnote-definition,
 .post-content > .footnotes {
   max-width: var(--prose-w);
+  margin-inline: auto;
 }
 
 .post-content > * + * { margin-top: 1rem; }
@@ -430,8 +444,6 @@ code, a { overflow-wrap: break-word; }
 }
 
 .post-content blockquote {
-  margin-left: 0;
-  margin-right: 0;
   padding: 0.1rem 0 0.1rem 1rem;
   border-left: 1px solid var(--c-ink);
   color: var(--c-ink-2);
@@ -461,6 +473,7 @@ code, a { overflow-wrap: break-word; }
   max-width: 100%;
   overflow-x: auto;
   width: fit-content;
+  margin-inline: auto;
 }
 .post-content th,
 .post-content td {
@@ -487,9 +500,8 @@ code, a { overflow-wrap: break-word; }
 // Long lines wrap with a hanging indent (Zola wraps each source line in a
 // .giallo-l span); ASCII diagrams keep their layout and scroll instead.
 //
-// Token colors: highlight/notebook.json gives each token role a
-// placeholder, and with `style = "class"` Zola emits one class per role
-// (z-1 comment … z-6 function), mapped to the palette above.
+// Token colors and the listing background come from GitHub Light / Dark,
+// see _highlight.scss.
 // ----------------------------------------------------------------------
 pre {
   margin: 1.5rem 0;
@@ -524,6 +536,8 @@ pre:has(> code:not([data-lang])) {
 
 .post-content > pre { margin-top: 1.5rem; margin-bottom: 1.5rem; }
 
+@import "highlight";
+
 // Line numbers (```lang,linenos,linenostart=N): a muted, unselectable
 // gutter. The hanging indent widens to clear it so wrapped lines still
 // sit 2ch past the start of the code.
@@ -538,18 +552,9 @@ pre .giallo-ln {
   margin-right: 2ch;
   text-align: right;
   text-indent: 0;
-  color: var(--c-muted);
   user-select: none;
 }
 
-pre .z-1 { color: var(--code-comment); }
-pre .z-2 { color: var(--code-keyword); }
-pre .z-3 { color: var(--code-string); }
-pre .z-4 { color: var(--code-number); }
-pre .z-5 { color: var(--code-type); }
-pre .z-6 { color: var(--code-fn); }
-pre .z-i { font-style: italic; }
-pre .z-b { font-weight: 700; }
 
 :not(pre) > code {
   font-family: var(--font-mono);
@@ -557,6 +562,21 @@ pre .z-b { font-weight: 700; }
   padding: 0 0.25em;
   background: var(--c-panel);
   border: 1px solid var(--c-rule);
+}
+
+// 404 page: an ASCII drawing, not a code listing. No frame, centered, and
+// scaled down on phones so its 47 columns fit without scrolling.
+pre.lost {
+  width: fit-content;
+  max-width: 100%;
+  margin: 2rem auto;
+  padding: 0;
+  white-space: pre;
+  overflow-wrap: normal;
+  font-size: min(0.875rem, (100vw - 2rem) / 30);
+  background: none;
+  border: none;
+  box-shadow: none;
 }
 
 // ----------------------------------------------------------------------
@@ -614,8 +634,7 @@ figure.diagram figcaption code { font-style: normal; }
 .post-content > .figure--small,
 .post-content > .figure--medium {
   width: var(--fig-w);
-  // Centered on the prose column, which sits at the left of the sheet.
-  margin-left: calc((min(100%, var(--prose-w)) - var(--fig-w)) / 2);
+  margin-inline: auto;
 }
 
 .post-content > .figure--left,
@@ -626,7 +645,8 @@ figure.diagram figcaption code { font-style: normal; }
 
 .post-content > .figure--left {
   float: left;
-  margin-left: 0;
+  // Align with the prose column's left edge, not the sheet's.
+  margin-left: var(--prose-gutter);
   margin-right: 1.5rem;
 }
 
@@ -634,7 +654,7 @@ figure.diagram figcaption code { font-style: normal; }
   float: right;
   // Align with the prose column's right edge, not the sheet's.
   margin-left: 1.5rem;
-  margin-right: max(0px, 100% - var(--prose-w));
+  margin-right: var(--prose-gutter);
 }
 
 // Headings, code and wide blocks never sit beside a floated figure.
@@ -742,7 +762,6 @@ figure.diagram figcaption code { font-style: normal; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
   }
-  .nav li:last-child { grid-column: 1 / -1; }
   .entry,
   .archives .entry { grid-template-columns: 1fr; row-gap: 0; }
   .page-title { font-size: var(--text-lg); }

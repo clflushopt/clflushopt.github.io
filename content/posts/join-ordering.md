@@ -1,5 +1,5 @@
 +++
-title = "Join Ordering, Part 1: The Shape of the Search Space"
+title = "The Shape of the Search Space"
 description = "A guided tour through join order enumeration."
 date = 2026-09-29
 

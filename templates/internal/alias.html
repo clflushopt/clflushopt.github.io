@@ -1,0 +1,16 @@
+<!doctype html>
+{#- Redirect page for `aliases` (overrides Zola's built-in one, which uses
+    JavaScript). A meta refresh needs no script; the canonical link tells
+    search engines which address to keep. -#}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redirect</title>
+<link rel="canonical" href="{{ url | safe }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ url | safe }}">
+</head>
+<body>
+<p>This page has moved to <a href="{{ url | safe }}">{{ url }}</a>.</p>
+</body>
+</html>

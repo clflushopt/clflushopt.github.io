@@ -1,5 +1,5 @@
 +++
-title = "Join Ordering, Part 2: DPsize, DPsub and DPccp"
+title = "DPsize, DPsub and DPccp"
 description = "Exploring early enumeration approaches."
 date = 2026-10-25
 

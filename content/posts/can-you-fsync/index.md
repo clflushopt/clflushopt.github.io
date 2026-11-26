@@ -1,5 +1,5 @@
 +++
-title = "Can you even fsync correctly"
+title = "Can You Even fsync Correctly"
 description = "An in-depth view into writing bytes to a storage device and whether it can be done correctly"
 date = 2026-11-04
 
@@ -8,7 +8,7 @@ tags = ["databases", "storage"]
 
 Eons ago when I was still yet a young one I was taught how to create and write text into a file.
 
-```
+```c
 #include <stdio.h>
 
 int main() {

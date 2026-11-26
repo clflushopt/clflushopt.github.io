@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<article class="post">
+<header class="post-header">
+    <h1 class="page-title">Page not found</h1>
+    <div class="halftone" aria-hidden="true"></div>
+</header>
+<pre class="lost">            _  _
+           ( `   )_
+          (    )    `)
+        (_   (_ .  _) _)
+
+       .--------------------------------------.
+      (   Seems we are lost, <a href="{{ get_url(path='@/posts/_index.md') }}">See all posts</a>..   )
+       '--------------------------------------'
+             O
+           o
+         .
+     __
+ ___( o)&gt;
+ \ &lt;_. )
+  `---'</pre>
+</article>
+{% endblock content %}

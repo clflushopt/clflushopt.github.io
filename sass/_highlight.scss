@@ -1,0 +1,70 @@
+// Syntax highlighting: GitHub Light and GitHub Dark.
+//
+// Generated from the stylesheets Zola writes for
+// `light_theme = "github-light"` / `dark_theme = "github-dark"` with
+// `style = "class"` (giallo-light.css, giallo-dark.css); every token span
+// carries one z-l-* and one z-d-* class. Instead of loading both files,
+// each class sets a custom property and light-dark() picks one, so code
+// follows the page's color-scheme, i.e. the system setting.
+// Regenerate if Zola's bundled themes change.
+
+pre.giallo {
+  --hl-l: #24292E;
+  --hl-d: #E1E4E8;
+  --hlbg-l: transparent;
+  --hlbg-d: transparent;
+  color: light-dark(var(--hl-l), var(--hl-d));
+  background: light-dark(#FFFFFF, #24292E);
+}
+
+pre.giallo [class*="z-l-"],
+pre.giallo [class*="z-d-"] {
+  color: light-dark(var(--hl-l), var(--hl-d));
+  background-color: light-dark(var(--hlbg-l), var(--hlbg-d));
+}
+
+.z-l-1 { --hl-l: #005CC5; }
+.z-l-2 { --hl-l: #032F62; }
+.z-l-3 { --hl-l: #22863A; }
+.z-l-4 { --hl-l: #586069; }
+.z-l-5 { --hl-l: #6A737D; }
+.z-l-6 { --hl-l: #6F42C1; }
+.z-l-7 { --hl-l: #B31D28; }
+.z-l-8 { --hl-l: #D73A49; }
+.z-l-9 { --hl-l: #E36209; }
+.z-l-10 { --hl-l: #F6F8FA; }
+.z-l-11 { --hl-l: #FAFBFC; }
+
+.z-d-1 { --hl-d: #24292E; }
+.z-d-2 { --hl-d: #2F363D; }
+.z-d-3 { --hl-d: #6A737D; }
+.z-d-4 { --hl-d: #79B8FF; }
+.z-d-5 { --hl-d: #85E89D; }
+.z-d-6 { --hl-d: #9ECBFF; }
+.z-d-7 { --hl-d: #B392F0; }
+.z-d-8 { --hl-d: #D1D5DA; }
+.z-d-9 { --hl-d: #DBEDFF; }
+.z-d-10 { --hl-d: #F97583; }
+.z-d-11 { --hl-d: #FDAEB7; }
+.z-d-12 { --hl-d: #FFAB70; }
+
+.z-l-bg1 { --hlbg-l: #005CC5; }
+.z-l-bg2 { --hlbg-l: #D73A49; }
+.z-l-bg3 { --hlbg-l: #F0FFF4; }
+.z-l-bg4 { --hlbg-l: #FFEBDA; }
+.z-l-bg5 { --hlbg-l: #FFEEF0; }
+.z-d-bg1 { --hlbg-d: #144620; }
+.z-d-bg2 { --hlbg-d: #79B8FF; }
+.z-d-bg3 { --hlbg-d: #86181D; }
+.z-d-bg4 { --hlbg-d: #C24E00; }
+.z-d-bg5 { --hlbg-d: #F97583; }
+
+// Highlighted lines (hl_lines) and line numbers.
+pre.giallo .z-l-hl { background-color: light-dark(#F6F8FA, #2B3036); }
+pre.giallo .giallo-ln { color: light-dark(#1B1F234D, #444D56); }
+
+.z-l-b, .z-d-b { font-weight: bold; }
+.z-l-i, .z-d-i { font-style: italic; }
+.z-l-u, .z-d-u { text-decoration: underline; }
+.z-l-s, .z-d-s { text-decoration: line-through; }
+.z-l-us, .z-d-us { text-decoration: underline line-through; }

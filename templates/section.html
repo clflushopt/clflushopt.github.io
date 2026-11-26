@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<article class="post">
+<header class="post-header">
+    <h1 class="page-title">{{ section.title }}</h1>
+    {% if section.description %}<p class="page-lede">{{ section.description }}</p>{% endif %}
+    <div class="halftone" aria-hidden="true"></div>
+</header>
+{#- Year-grouped list of posts, newest first. #}
+<div class="archives">
+    {%- if section.pages | length > 0 %}
+    {%- set years = [p.date | date(format="%Y") for p in section.pages if p.date] | unique | sort | reverse %}
+    {%- for year in years %}
+    <section>
+        <h2 class="year">{{ year }}</h2>
+        <ul class="entries">
+            {%- for page in section.pages %}
+            {%- if page.date and page.date | date(format="%Y") == year %}
+            <li class="entry">
+                <time datetime="{{ page.date | date(format="%Y-%m-%d") }}">{{ page.date | date(format="%b %d") }}</time>
+                <span><a href="{{ page.permalink }}">{{ page.title }}</a><span class="entry__meta">({{ page.reading_time }} min)</span></span>
+            </li>
+            {%- endif %}
+            {%- endfor %}
+        </ul>
+    </section>
+    {%- endfor %}
+    {%- else %}
+    <p>No posts yet.</p>
+    {%- endif %}
+</div>
+</article>
+{% endblock content %}

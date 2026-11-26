@@ -3,8 +3,6 @@ base_url = "https://deferworks.org"
 title = "Opinions on Software."
 description = "Ramblings on databases, compilers and software matters."
 
-# Configure the local theme.
-
 # Whether to automatically compile all Sass files in the sass directory
 compile_sass = true
 
@@ -20,12 +18,13 @@ bottom_footnotes = true
 smart_punctuation = true
 
 [markdown.highlighting]
-# Token roles only; colors live in sass/style.scss (see "Code").
 style = "class"
-theme = "notebook"
-extra_themes = ["highlight/notebook.json"]
+light_theme = "github-light"
+dark_theme = "github-dark"
 
-[extra]
-# Put all your custom variables here
-author = "@clflushopt"
-auto_date = true
+[link_checker]
+# These work in a browser but answer automated checkers with 403.
+skip_prefixes = ["https://cacm.acm.org/", "https://doi.org/", "https://dl.acm.org/"]
+# GitHub creates #L10-L20 line anchors with JavaScript, so they can't be
+# found in the fetched HTML.
+skip_anchor_prefixes = ["https://github.com/"]

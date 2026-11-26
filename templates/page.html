@@ -37,37 +37,4 @@
         {% endif %}
     </div>
 </article>
-{% if page.toc %}
-<script>
-  (function () {
-    var toc = document.querySelector('.post-toc');
-    if (!toc) return;
-    if (!('IntersectionObserver' in window)) return;
-    var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
-    if (!links.length) return;
-    var map = {};
-    links.forEach(function (a) {
-      var id = (a.getAttribute('href') || '').replace(/^#/, '');
-      if (id) map[id] = a;
-    });
-    var headings = Array.prototype.slice.call(
-      document.querySelectorAll('.post-content h2[id], .post-content h3[id]')
-    );
-    if (!headings.length) return;
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var link = map[entry.target.id];
-        if (!link || !entry.isIntersecting) return;
-        links.forEach(function (a) {
-          a.classList.remove('is-active');
-          a.removeAttribute('aria-current');
-        });
-        link.classList.add('is-active');
-        link.setAttribute('aria-current', 'true');
-      });
-    }, { rootMargin: '-10% 0px -75% 0px', threshold: 0 });
-    headings.forEach(function (h) { observer.observe(h); });
-  })();
-</script>
-{% endif %}
 {% endblock content %}

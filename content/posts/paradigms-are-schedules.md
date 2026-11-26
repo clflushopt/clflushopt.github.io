@@ -355,7 +355,7 @@ We can think of tiering in our case not in the context of JIT thresholds or hotn
 where the code for a region comes from in the baseline case we interpret it out of a library of single-node primitives
 or look it up in a library of precompiled multi-node fragments or compile it for this query.
 
-I think this allows us to answer the axis jamii called [the missing tier for query compilers](https://www.scattered-thoughts.net/writing/a-missing-tier-for-query-compilers/),
+I think this allows us to answer the axis jamii called [the missing tier for query compilers](https://www.scattered-thoughts.net/writing/the-missing-tier-for-query-compilers/),
 in terms of pipeline boundaries. Inkfuse ties the two together: a fragment is defined by both
 its boundary and the fact that it is precompiled. Keeping tier separate from the edge annotations means
 you can change one without the other: swap a JIT region for an equivalent precompiled block without touching
@@ -748,7 +748,7 @@ that stack. So the algorithm half of the split is already an MLIR
 first citizen suboperators are ops, and the edges of the DAG are SSA
 values so the schedule is just part of the type system.
 
-```mlir
+```llvm
 %rows      = subop.scan @lineitem
              : !sched.stream<4 x i64, dense, 1024, buf>
 %survivors = subop.filter %rows
@@ -892,7 +892,7 @@ before and been wrong about which part mattered.
 * Haoran Xu, Fredrik Kjolstad, [Copy-and-Patch
   Compilation](https://arxiv.org/abs/2011.13127), OOPSLA 2021.
 * Jamie Brandon, [A missing tier for query
-  compilers](https://www.scattered-thoughts.net/writing/a-missing-tier-for-query-compilers/).
+  compilers](https://www.scattered-thoughts.net/writing/the-missing-tier-for-query-compilers/).
 * Timo Kersten et al., [Everything You Always Wanted to Know About
   Compiled and Vectorized Queries But Were Afraid to
   Ask](https://db.cs.cmu.edu/papers/2018/p2209-kersten.pdf), PVLDB 11.

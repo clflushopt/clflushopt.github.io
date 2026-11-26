@@ -4,23 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <meta name="darkreader-lock">
+    <meta name="darkreader-lock" content="">
     <title>{% block title %}{{ config.title }}{% endblock title %}</title>
     <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'light' || t === 'dark') {
-            document.documentElement.setAttribute('data-theme', t);
-          }
-        } catch (e) {}
-      })();
-    </script>
     <link rel="apple-touch-icon" sizes="180x180" href="{{ get_url(path='apple-touch-icon.png') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path='favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ get_url(path='favicon-16x16.png') }}">
-    <link rel="shortcut icon" href="{{ get_url(path='favicon.ico') }}">
+    <link rel="icon" href="{{ get_url(path='favicon.ico') }}" sizes="any">
+    <link rel="manifest" href="{{ get_url(path='site.webmanifest') }}">
+    <meta name="theme-color" content="#e9e9e9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
     {% block extra_head %}{% endblock extra_head %}
     <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="{{ get_url(path="rss.xml") }}">
@@ -30,20 +23,15 @@
 <div class="sheet">
     <header class="masthead">
         <div class="masthead__top">
-            <p class="wordmark"><a href="{{ config.base_url }}">{{ config.title }}</a></p>
+            {% if here == "/" %}<h1 class="wordmark"><a href="{{ config.base_url }}">{{ config.title }}</a></h1>{% else %}<p class="wordmark"><a href="{{ config.base_url }}">{{ config.title }}</a></p>{% endif %}
             {% include "partials/piet.html" %}
         </div>
         <nav aria-label="Site">
             <ul class="nav">
                 <li><a class="btn" href="{{ config.base_url }}"{% if here == "/" %} aria-current="page"{% endif %}>Home</a></li>
-                <li><a class="btn" href="{{ get_url(path='@/archives.md') }}"{% if here == "/archives/" %} aria-current="page"{% endif %}>Archives</a></li>
+                <li><a class="btn" href="{{ get_url(path='@/posts/_index.md') }}"{% if here == "/posts/" %} aria-current="page"{% endif %}>Posts</a></li>
                 <li><a class="btn" href="{{ get_url(path='@/works.md') }}"{% if here == "/works/" %} aria-current="page"{% endif %}>Works</a></li>
                 <li><a class="btn" href="{{ get_url(path='@/links.md') }}"{% if here == "/links/" %} aria-current="page"{% endif %}>Links</a></li>
-                <li>
-                    <button class="btn theme-toggle" type="button" role="switch" aria-checked="false">
-                        <span class="theme-toggle__lamp" aria-hidden="true"></span>Dark mode
-                    </button>
-                </li>
             </ul>
         </nav>
     </header>
@@ -56,26 +44,5 @@
         <p>Built with <a href="https://getzola.org">Zola</a> &copy; {{ now() | date(format="%Y") }} &middot; <a href="{{ get_url(path="rss.xml") }}">RSS</a></p>
     </footer>
 </div>
-    <script>
-      (function () {
-        var btn = document.querySelector('.theme-toggle');
-        if (!btn) return;
-        function resolved() {
-          var t = document.documentElement.getAttribute('data-theme');
-          if (t === 'light' || t === 'dark') return t;
-          return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        function sync() {
-          btn.setAttribute('aria-checked', resolved() === 'dark' ? 'true' : 'false');
-        }
-        sync();
-        btn.addEventListener('click', function () {
-          var next = resolved() === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          try { localStorage.setItem('theme', next); } catch (e) {}
-          sync();
-        });
-      })();
-    </script>
 </body>
 </html>

@@ -4,9 +4,9 @@
 {% set about_page = get_page(path="about.md") %}
 {% set posts = get_section(path="posts/_index.md") %}
 <div class="home">
-    <section class="about">
+    <div class="about">
         {{ about_page.content | safe }}
-    </section>
+    </div>
     <section>
         <h2 class="label">Recent posts</h2>
         <ul class="entries">
@@ -17,7 +17,7 @@
             </li>
             {% endfor %}
         </ul>
-        <a href="{{ get_url(path='@/archives.md') }}" class="more">All posts →</a>
+        <a href="{{ get_url(path='@/posts/_index.md') }}" class="more">All posts →</a>
     </section>
 </div>
 {% endblock content %}
