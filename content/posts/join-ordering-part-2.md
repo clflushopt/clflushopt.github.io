@@ -8,7 +8,7 @@ tags = ["databases", "algorithms"]
 
 *This is Part 2 of the join ordering series, if you haven't read [Part 1](@/posts/join-ordering.md) start there.*
 
-We ended Part 1 with the core problem, the data structures we need and what an optimal algorithm looks like, one that
+We ended Part 1 by introducing the data structures we need and what an optimal algorithm looks like, one that
 spends constant time per [csg-cmp-pair](@/posts/join-ordering.md#the-csg-cmp-pair) and doesn't enumerate anything else.
 This part covers DPsize, DPsub and DPccp from the VLDB 2006 paper. They all fill the same DP table (`DpTable` from
 Part 1) with the cheapest plan producing ⋈S for every connected set S of relations. They differ *only* in how they enumerate
