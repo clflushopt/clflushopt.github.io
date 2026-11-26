@@ -4,3 +4,4 @@ content/drafts/
 wip/
 node_modules
 data/math.json
+static/katex/

@@ -390,7 +390,6 @@ code, a { overflow-wrap: break-word; }
 .post-content > ul,
 .post-content > ol,
 .post-content > blockquote,
-.post-content > .footnote-definition,
 .post-content > .footnotes {
   max-width: var(--prose-w);
   margin-inline: auto;
@@ -484,16 +483,16 @@ code, a { overflow-wrap: break-word; }
 }
 .post-content th { background: var(--c-panel); font-weight: 700; }
 
-.footnote-definition {
+// Footnotes: Zola collects them at the bottom (bottom_footnotes) in a
+// <section class="footnotes">; page.html gives it a "Notes" heading.
+.footnotes {
+  margin-top: 2.5rem;
   font-size: var(--text-sm);
   color: var(--c-ink-2);
 }
-.footnote-definition p { display: inline; }
-.post-content > .footnote-definition:first-of-type {
-  margin-top: 2.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px dashed var(--c-frame);
-}
+.footnotes h2 { margin-top: 0; }
+.footnotes ol { padding-left: 1.5rem; }
+.footnotes li + li { margin-top: 0.5rem; }
 
 // ----------------------------------------------------------------------
 // Code: a bordered listing with a hard shadow, the full sheet width.

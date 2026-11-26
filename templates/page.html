@@ -4,9 +4,10 @@
 
 {% block extra_head %}
 {% if page.extra.math %}
-{#- Math is pre-rendered at build time (scripts/render-math.mjs); only the
-    stylesheet and its fonts are needed. Keep the version in step with package.json. -#}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css" integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI" crossorigin="anonymous">
+{#- Math is pre-rendered at build time (scripts/render-math.mjs), which also
+    copies KaTeX's stylesheet and fonts into static/katex/; nothing is
+    loaded from a CDN. -#}
+<link rel="stylesheet" href="{{ get_url(path='katex/katex.min.css', cachebust=true) }}">
 {% endif %}
 {% endblock extra_head %}
 
@@ -29,11 +30,13 @@
         </dl>
     </header>
     <div class="post-content">
+        {#- Zola emits bottom footnotes as a bare <section>; give it a heading. #}
+        {% set content = page.content | replace(from='<section class="footnotes">', to='<section class="footnotes" aria-labelledby="notes"><h2 id="notes">Notes</h2>') %}
         {% if page.extra.math %}
         {% set math = load_data(path="data/math.json") %}
-        {{ <math_apply text={page.content} pairs={math} /> }}
+        {{ <math_apply text={content} pairs={math} /> }}
         {% else %}
-        {{ page.content | safe }}
+        {{ content | safe }}
         {% endif %}
     </div>
 </article>

@@ -10,7 +10,7 @@ tags = ["databases", "algorithms"]
 
 We ended Part 1 with the core problem, the data structures we need and what an optimal algorithm looks like, one that
 spends constant time per [csg-cmp-pair](@/posts/join-ordering.md#the-csg-cmp-pair) without enumerating the world.
-In this part part we are going to cover three variants of the same underlying idea, all three are from the VLDB 2006
+In this part we are going to cover three variants of the same underlying idea, all three are from the VLDB 2006
 paper. They all fill the same DP table (`DpTable` from Part 1) with the cheapest plan producing ⋈S for every connected
 set S of relations. They *only* differ in how they enumerate candidate splits (S₁, S₂), and therefore in how much work
 they waste on splits that fail the csg-cmp-pair conditions.
