@@ -19,11 +19,14 @@
 {% endif %}
 <article class="post">
     <header class="post-header">
-        <div class="post-meta">
-            <time>{{ page.date | default(value=now(), boolean=true) | date(format="%B %d, %Y") }}</time> · {{ page.reading_time }} min read
-        </div>
-        <h1 class="post-title">{{ page.title }}</h1>
-        {% if page.description %}<p class="post-lede">{{ page.description }}</p>{% endif %}
+        <h1 class="page-title">{{ page.title }}</h1>
+        {% if page.description %}<p class="page-lede">{{ page.description }}</p>{% endif %}
+        <div class="halftone" aria-hidden="true"></div>
+        <dl class="titleblock">
+            <div><dt>Date</dt><dd><time datetime="{{ page.date | default(value=now(), boolean=true) | date(format="%Y-%m-%d") }}">{{ page.date | default(value=now(), boolean=true) | date(format="%Y-%m-%d") }}</time></dd></div>
+            <div><dt>Reading</dt><dd>{{ page.reading_time }} min</dd></div>
+            <div><dt>Words</dt><dd>{{ page.word_count }}</dd></div>
+        </dl>
     </header>
     <div class="post-content">
         {% if page.extra.math %}

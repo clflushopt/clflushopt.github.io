@@ -21,42 +21,41 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path='favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ get_url(path='favicon-16x16.png') }}">
     <link rel="shortcut icon" href="{{ get_url(path='favicon.ico') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Space+Mono:wght@400&display=swap">
     <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
     {% block extra_head %}{% endblock extra_head %}
     <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="{{ get_url(path="rss.xml") }}">
 </head>
 <body>
+{%- set here = current_path | default(value="") %}
+<div class="sheet">
     <header class="masthead">
-        <div class="masthead__inner">
-            <h1><a href="{{ config.base_url }}">{{ config.title }}</a></h1>
-            <nav>
-                <ul>
-                    <li><a href="{{ config.base_url }}">home</a></li>
-                    <li><a href="{{ get_url(path='@/archives.md') }}">archives</a></li>
-                    <li><a href="{{ get_url(path='@/works.md') }}">works</a></li>
-                    <li><a href="{{ get_url(path='@/links.md') }}">links</a></li>
-                    <li>
-                        <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode">
-                            <span class="theme-toggle__track">
-                                <span class="theme-toggle__thumb" aria-hidden="true"></span>
-                            </span>
-                        </button>
-                    </li>
-                </ul>
-            </nav>
+        <div class="masthead__top">
+            <p class="wordmark"><a href="{{ config.base_url }}">{{ config.title }}</a></p>
+            {% include "partials/piet.html" %}
         </div>
+        <nav aria-label="Site">
+            <ul class="nav">
+                <li><a class="btn" href="{{ config.base_url }}"{% if here == "/" %} aria-current="page"{% endif %}>Home</a></li>
+                <li><a class="btn" href="{{ get_url(path='@/archives.md') }}"{% if here == "/archives/" %} aria-current="page"{% endif %}>Archives</a></li>
+                <li><a class="btn" href="{{ get_url(path='@/works.md') }}"{% if here == "/works/" %} aria-current="page"{% endif %}>Works</a></li>
+                <li><a class="btn" href="{{ get_url(path='@/links.md') }}"{% if here == "/links/" %} aria-current="page"{% endif %}>Links</a></li>
+                <li>
+                    <button class="btn theme-toggle" type="button" role="switch" aria-checked="false">
+                        <span class="theme-toggle__lamp" aria-hidden="true"></span>Dark mode
+                    </button>
+                </li>
+            </ul>
+        </nav>
     </header>
 
     <main>
         {% block content %}{% endblock content %}
     </main>
 
-    <footer>
-        <p>Built with <a href="https://getzola.org">Zola</a> &copy; {{ now() | date(format="%Y") }} &middot; <a href="{{ get_url(path="rss.xml") }}">rss</a></p>
+    <footer class="colophon">
+        <p>Built with <a href="https://getzola.org">Zola</a> &copy; {{ now() | date(format="%Y") }} &middot; <a href="{{ get_url(path="rss.xml") }}">RSS</a></p>
     </footer>
+</div>
     <script>
       (function () {
         var btn = document.querySelector('.theme-toggle');
