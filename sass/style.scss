@@ -112,14 +112,15 @@ code, a { overflow-wrap: break-word; }
 // ----------------------------------------------------------------------
 // Masthead: wordmark + Piet program, then a row of boxed buttons
 // ----------------------------------------------------------------------
-.masthead { margin-bottom: 1.75rem; }
+.masthead { --masthead-gap: 1.75rem; margin-bottom: var(--masthead-gap); }
 
 .masthead__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.6rem;
+  // Same gap above the nav as below it, before the page content.
+  margin-bottom: var(--masthead-gap);
 }
 
 .wordmark {
